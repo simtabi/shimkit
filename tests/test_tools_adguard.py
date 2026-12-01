@@ -387,18 +387,18 @@ def test_api_auth_reads_env(monkeypatch: pytest.MonkeyPatch) -> None:
     assert _auth() == ("admin", "secret")
 
 
-def test_api_base_strips_trailing_slash(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_api_base_strips_trailing_slash(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     from shimkit.config import reset_cache
     from shimkit.tools.adguard import api
 
-    cfg = Path("/tmp") / "shimkit-test.json"
+    cfg = tmp_path / "shimkit-test.json"
     cfg.write_text('{"tools": {"adguard": {"api_base_url": "http://127.0.0.1:80/"}}}')
     monkeypatch.setenv("SHIMKIT_CONFIG", str(cfg))
     reset_cache()
     try:
         assert api._base() == "http://127.0.0.1:80"
     finally:
-        cfg.unlink(missing_ok=True)
+        reset_cache()
 
 
 def test_api_status_returns_none_when_requests_missing(
