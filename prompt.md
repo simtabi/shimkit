@@ -723,7 +723,7 @@ or a comment justifying the residual risk.
 
 If your scan turns up disclosure-relevant issues, update
 `SECURITY.md` to reflect them. The disclosure address stays at
-`opensource@simtabi.com`.
+`security@simtabi.com`.
 
 ---
 
